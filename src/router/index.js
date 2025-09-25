@@ -6,6 +6,11 @@ import PageProduct from '@/Components/PageProduct.vue'
 import TheHome from '@/Components/TheHome.vue'
 import SearchProducts from '@/Components/SearchProduct.vue'
 import TheRegister from '@/Components/TheRegister.vue'
+import PageMember from '@/Components/PageMember.vue'
+import ProductShow from '@/Components/ProductShow.vue'
+import CartShow from '@/Components/CartShow.vue'
+import CartList from '@/Components/CartList.vue'
+
 
 const routes = [
 
@@ -14,6 +19,7 @@ const routes = [
         name:'product',
         component: TheProduct
     },
+   
     {
         path:'/login',
         name:'login',
@@ -34,16 +40,40 @@ const routes = [
         name:'thehome',
         component:TheHome
     },
+        {
+        // กำหนดว่า route นี้รับ parameter ต้องระบุให้ตรงกันด้วย
+        path:'/cartShow/:cartId',
+        name:'CartShow',
+        component:CartShow
+    },
+   {
+        path:'/cartList/',
+        name:'CartList',
+        component:CartList
+    },
+
     {
         path:'/searchproduct',
         name:'searchproduct',
         component:SearchProducts
     },
     {
+        path:'/pagemember',
+        name:'pagemember',
+        component:PageMember
+    },
+    {
         path:'/register',
         name:'theregister',
         component:TheRegister
+    },
+        {
+        // กำหนดว่า route นี้รับ parameter ต้องระบุให้ตรงกันด้วย
+        path:'/ProductShow/:pdId',
+        name:'ProductShow',
+        component:ProductShow
     }
+
 ]
 
 const router = createRouter({

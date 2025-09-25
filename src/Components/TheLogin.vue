@@ -43,31 +43,59 @@
 </template>
 
 <script setup>
-    import { ref } from 'vue'; // import function ref มาจาก v
-    import axios from 'axios';
+   import { onMounted,ref } from "vue"; // import function ref มาจาก v
+import { useRouter } from "vue-router";
+import { useAuthStore } from "@/stores/authStore";
+import axios from "axios";
+axios.defaults.withCredentials = true;
 
 
-    const loginName=ref(null)
-    const password=ref(null)
+const authStore = useAuthStore();
+const router = useRouter();
+const loginName = ref(null);
+const password = ref(null);
+const login = ref(null);
+const message = ref(null);
 
-    const login=ref(null)
-    const message=ref(null)
 
-    const handleSubmit =async()=>{
-        let members={ // กำหนดค่า
-           loginName:loginName.value, //ค่าที่ส่งให้ Backend
-           password:password.value //ค่าที่ส่งให้ Backend
-        }
-        try { // Request POST Method
-          const response = await axios.post(`http://localhost:4000/members/login`,members)
-          console.log(response.data)
-          login.value=response.data.login
-          message.value=response.data.message
-        }
-        catch(err){
-          console.log(err)
-        }
+onMounted(async ()=>{
+    await getMember()
+    // ถ้าlogin เป็น true ก็ย้ายหน้า
+    if (login.value) {
+      router.push("/pagemember");
     }
+})
+const getMember=async ()=>{
+    await axios.get(`http://localhost:4000/members/detail`)
+        .then((res)=>{
+            login.value=res.data.login
+        })
+        .catch(err=>console.log(err.message)) //ถ้าผิดพลาดแสดง err
+}
+const handleSubmit = async () => {
+  let members = {
+    // กำหนดค่า
+    loginName: loginName.value, //ค่าที่ส่งให้ Backend
+    password: password.value, //ค่าที่ส่งให้ Backend
+  };
+  try {
+    // Request POST Method
+    const response = await axios.post(
+      `http://localhost:4000/members/login`,
+      members
+    );
+    console.log(response.data);
+    login.value = response.data.login;
+    message.value = response.data.message;
+    if (login.value) {
+      authStore.login();
+      router.push("/pagemember");
+    }
+  } catch (err) {
+    console.log(err);
+  }
+};
+
 </script>
 
 <style lang="scss" scoped>
